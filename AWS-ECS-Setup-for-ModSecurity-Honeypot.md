@@ -4,7 +4,7 @@ This setup is purely command line with aws-cli. It shows how to create a task fo
 
 ### WARNING: ALL LINKS PROVIDED ARE FOR THE DEFAULT REGION ON AWS CONSOLE, PLEASE MAKE SURE YOU ARE ON YOUR DESIRED REGION.
 
-
+This tutorial assumes you cloned the repository in you home folder.
 
 ### 0. Install and Set up aws-cli (if not installed)
 
