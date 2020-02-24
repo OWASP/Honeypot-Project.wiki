@@ -1,14 +1,12 @@
+*Located in the repo's Wiki section*
+
 # Basic AWS Amazon Elastic Container Service (ECS) Setup for Modsecurity Honeypot
 
-This setup is purely command line with aws-cli. It shows how to create a task for the docker image, then to create an Elastic Container Service (ECS) Service. This tutorial also shows how to setup a Cluster with a Virtual Network Cloud from ground up for the Service, but only a cluster id, subnet id and network security group id is needed for the Service (and the task id we created) if you know what you are doing.
+### WARNING: ALL LINKS PROVIDED ARE FOR THE DEFAULT REGION ON AWS CONSOLE, PLEASE MAKE SURE YOU SELECT YOUR DESIRED REGION.
 
-### WARNING: ALL LINKS PROVIDED ARE FOR THE DEFAULT REGION ON AWS CONSOLE, PLEASE MAKE SURE YOU ARE ON YOUR DESIRED REGION.
+### 0. Install and Set up aws-cli (if needed)
 
-This tutorial assumes you cloned the repository in you home folder.
-
-### 0. Install and Set up aws-cli (if not installed)
-
-1. Install aws-cli on your system
+1. Install aws-cli
 
 2. Go to https://console.aws.amazon.com/iam/home#/security_credentials
 
@@ -28,10 +26,9 @@ Configure aws-cli:
 
 ```bash
 aws configure
-#follow the steps
 ```
 
-### 1. Set up the AWS Task for docker container
+### 1. Set up Task for docker container
 
 The docker image used for this task can be found [here](https://hub.docker.com/r/floyd0122/honeytrap-modsec):
 
@@ -42,13 +39,19 @@ The docker image used for this task can be found [here](https://hub.docker.com/r
    * Change "awslogs-region" in "logConfiguration" to your region
 
 2. Create the task:
+   
+   ```bash
+   cd ~/Honeypot-Project/honeytraps/waf_modsec
+   aws ecs register-task-definition --cli-input-json "$(cat aws-ecs-container-definition.json | tr '\n' ' ')"
+   ```
+   
+   You can observe the created task [here](https://console.aws.amazon.com/ecs/home#/taskDefinitions). Note that running this command creates a new revision for the Task definition automatically instead overwriting it.    
 
-```bash
-cd ~/Honeypot-Project/honeytraps/waf_modsec
-aws ecs register-task-definition --cli-input-json $(cat aws-ecs-container-definition.json | tr '\n' ' ')
-```
-
-You can observe the created task [here](https://console.aws.amazon.com/ecs/home#/taskDefinitions). Note that running this command creates a new revision for the Task definition automatically instead overwriting it.
+3. Create log group for the task
+   
+   ```bash
+   aws logs create-log-group --log-group-name "/ecs/honeytrap-modsec"
+   ```
 
 ### 2. Create Cluster for the Honeypot (if you want to use it in an existing one just skip this)
 
